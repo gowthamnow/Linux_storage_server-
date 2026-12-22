@@ -1,0 +1,8 @@
+auto lo
+iface lo inet loopback
+
+auto eth1
+iface eth1 inet static
+    address 169.254.61.10
+    netmask 255.255.0.0
+    post-up udhcpc -i eth1 -t 5 -T 3 -b -n >/dev/null 2>&1 || true

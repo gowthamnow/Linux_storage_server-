@@ -1,0 +1,38 @@
+#!/bin/sh
+# Start/stop RuggedBoard Storage Server mounts & web UI
+
+case "$1" in
+    start)
+        echo "Starting RuggedBoard Storage Server mounts..."
+        mkdir -p /mnt/sd /mnt/usb /srv/storage
+        [ -e /srv/storage/sd ] || ln -s /mnt/sd /srv/storage/sd
+        [ -e /srv/storage/usb ] || ln -s /mnt/usb /srv/storage/usb
+        for dev in /dev/mmcblk0p* /dev/sd[a-z][0-9]*; do
+            [ -b "$dev" ] || continue
+            name="$(basename "$dev")"
+            /usr/local/bin/rb-automount.sh add "$name"
+        done
+        echo "Starting Storage Web UI on port 8080..."
+        python3 /usr/local/bin/storage-webui.py >/var/log/storage-webui.log 2>&1 &
+        echo $! > /var/run/storage-webui.pid
+        ;;
+    stop)
+        if [ -f /var/run/storage-webui.pid ]; then
+            kill "$(cat /var/run/storage-webui.pid)" 2>/dev/null || true
+            rm -f /var/run/storage-webui.pid
+        fi
+        for m in /mnt/sd* /mnt/usb*; do
+            mountpoint -q "$m" && umount -l "$m" 2>/dev/null || true
+        done
+        ;;
+    restart)
+        "$0" stop
+        sleep 1
+        "$0" start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+exit 0

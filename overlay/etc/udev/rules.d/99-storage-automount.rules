@@ -1,0 +1,3 @@
+# Auto-mount microSD (J4) and USB drives (P10)
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", KERNEL=="mmcblk0p[0-9]*|sd[a-z][0-9]*", RUN+="/usr/local/bin/rb-automount.sh add %k"
+ACTION=="remove", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", KERNEL=="mmcblk0p[0-9]*|sd[a-z][0-9]*", RUN+="/usr/local/bin/rb-automount.sh remove %k"

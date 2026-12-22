@@ -1,0 +1,400 @@
+﻿reset
+
+
+barebox 2022.02.0-bsp-yocto-ampliphy-i.mx6ul-pd22.1.0 #1 Mon May 13 19:05:38 UTC 2024
+
+
+Board: PHYTEC phyCORE-i.MX6 Ultra Lite SOM with NAND
+Deep probe supported due to phytec,imx6ul-pcl063-nand
+detected i.MX6 UltraLite revision 1.2
+i.MX6 UltraLite unique ID: 3321b9d4d9662763
+netconsole: registered as netconsole-1
+phySOM-i.MX6: Using environment in NAND flash
+nand_base: device found, Manufacturer ID: 0x2c, Chip ID: 0xdc
+nand_base: Micron MT29F4G08ABADAH4
+nand_base: 512 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 64
+Bad block table found at page 262080, version 0x01
+Bad block table found at page 262016, version 0x01
+imx-usb 2184200.usb@2184200.of: USB EHCI 1.00
+mdio_bus: miibus0: probed
+imx-esdhc 2190000.mmc@2190000.of: registered as mmc0
+eth0: got preset MAC address: 50:2d:f4:3e:33:10
+state: New state registered 'state'
+state: Using bucket 0@0x00000000
+malloc space: 0x8fe7cbc0 -> 0x9fcf977f (size 254.5 MiB)
+envfs: no envfs (magic mismatch) - envfs never written?
+[?25h
+Hit m for menu or any to stop autoboot:    3   2   1   0
+Booting entry 'nand'
+ubi0: attached by fastmap
+ubi0: fastmap pool size: 200
+ubi0: fastmap WL pool size: 100
+ubi0: registering /dev/nand0.root.ubi
+ubi0: registering kernel as /dev/nand0.root.ubi.kernel
+ubi0: registering oftree as /dev/nand0.root.ubi.oftree
+ubi0: registering root as /dev/nand0.root.ubi.root
+ubi0: attached mtd0 (name "nand0.root", size 507 MiB) to ubi0
+ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+ubi0: good PEBs: 4052, bad PEBs: 4, corrupted PEBs: 0
+ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+ubi0: max/mean erase counter: 7/4, WL threshold: 65536, image sequence number: 3163
+ubi0: available PEBs: 0, total reserved PEBs: 4052, PEBs reserved for bad PEB handling: 76
+UBIFS (ubi0:2): UBIFS: mounted UBI device 0, volume 2, name "root", R/O mode
+UBIFS (ubi0:2): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+UBIFS (ubi0:2): FS size: 484667392 bytes (462 MiB, 3817 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+UBIFS (ubi0:2): reserved for root: 0 bytes (0 KiB)
+UBIFS (ubi0:2): media format: w4/r0 (latest is w5/r0), UUID 73F9E27F-FD21-451A-922B-AC38A1E0C3E9, small LPT model
+
+Loading ARM Linux zImage '/dev/nand0.root.ubi.kernel'
+Loading devicetree from '/dev/nand0.root.ubi.oftree'
+Failed to fixup node in of_fixup_status+0x1/0x28: No such device
+Failed to fixup node in of_fixup_status+0x1/0x28: No such device
+commandline: consoleblank=0 console=ttymxc0,115200n8 cpuidle.off=1  root=ubi0:root ubi.mtd=root rootfstype=ubifs rootwait ro fsck.repair=yes
+Starting kernel in secure mode
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 5.15.173-bsp-yocto-ampliphy-i.mx6ul-pd22.1.0 (root@PICCC-17) (arm-linux-gcc.br_real (Buildroot 2021.11-10014-g6257e8c) 12.3.0, GNU ld (GNU Binutils) 2.40) #1 SMP Tue Dec 22 11:47:01 UTC 2026
+[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: Rugged Board i.MX6 UltraLite
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] cma: Reserved 64 MiB at 0x9a000000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000080000000-0x000000009fffffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000009fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000009fffffff]
+[    0.000000] percpu: Embedded 18 pages/cpu s41132 r8192 d24404 u73728
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130048
+[    0.000000] Kernel command line: consoleblank=0 console=ttymxc0,115200n8 cpuidle.off=1  root=ubi0:root ubi.mtd=root rootfstype=ubifs rootwait ro fsck.repair=yes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] Memory: 421552K/524288K available (15360K kernel code, 2066K rwdata, 5200K rodata, 1024K init, 6625K bss, 37200K reserved, 65536K cma-reserved, 0K highmem)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] trace event string verifier disabled
+[    0.000000] Running RCU self tests
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU lockdep checking is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=1.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] Switching to timer-based delay loop, resolution 41ns
+[    0.000003] sched_clock: 32 bits at 24MHz, resolution 41ns, wraps every 89478484971ns
+[    0.000081] clocksource: mxc_timer1: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 79635851949 ns
+[    0.005177] Console: colour dummy device 80x30
+[    0.005339] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.005394] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.005447] ... MAX_LOCK_DEPTH:          48
+[    0.005495] ... MAX_LOCKDEP_KEYS:        8192
+[    0.005544] ... CLASSHASH_SIZE:          4096
+[    0.005591] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.005638] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.005684] ... CHAINHASH_SIZE:          32768
+[    0.005733]  memory used by lock dependency info: 4061 kB
+[    0.005780]  memory used for stack traces: 2112 kB
+[    0.005825]  per task-struct memory footprint: 1536 bytes
+[    0.006091] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.006204] CPU: Testing write buffer coherency: ok
+[    0.006635] pid_max: default: 32768 minimum: 301
+[    0.008416] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.008540] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.022057] CPU0: update cpu_capacity 1024
+[    0.022166] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.032547] Running RCU-tasks wait API self tests
+[    0.033449] Setting up static identity map for 0x80100000 - 0x80100078
+[    0.035371] rcu: Hierarchical SRCU implementation.
+[    0.040145] smp: Bringing up secondary CPUs ...
+[    0.040233] smp: Brought up 1 node, 1 CPU
+[    0.040296] SMP: Total of 1 processors activated (48.00 BogoMIPS).
+[    0.040358] CPU: All CPU(s) started in SVC mode.
+[    0.047784] devtmpfs: initialized
+[    0.053066] Callback from call_rcu_tasks_trace() invoked.
+[    0.137863] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+[    0.140756] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.140971] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.147618] pinctrl core: initialized pinctrl subsystem
+[    0.164933] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.240469] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.256077] thermal_sys: Registered thermal governor 'step_wise'
+[    0.256849] CPU identified as i.MX6UL, silicon rev 1.2
+[    0.366283] vdd3p0: supplied by regulator-dummy
+[    0.373204] cpu: supplied by regulator-dummy
+[    0.379861] vddsoc: supplied by regulator-dummy
+[    0.523238] No ATAGs?
+[    0.524122] hw-breakpoint: found 5 (+1 reserved) breakpoint and 4 watchpoint registers.
+[    0.524376] hw-breakpoint: maximum watchpoint size is 8 bytes.
+[    0.544118] imx6ul-pinctrl 20e0000.pinctrl: Invalid fsl,pins or pins property in node /soc/bus@2000000/pinctrl@20e0000/wlangrp
+[    0.544879] imx6ul-pinctrl 20e0000.pinctrl: initialized IMX pinctrl driver
+[    0.854072] vgaarb: loaded
+[    0.860582] SCSI subsystem initialized
+[    0.865447] usbcore: registered new interface driver usbfs
+[    0.866599] usbcore: registered new interface driver hub
+[    0.867080] usbcore: registered new device driver usb
+[    0.880584] i2c i2c-0: IMX I2C adapter registered
+[    0.886633] i2c i2c-1: IMX I2C adapter registered
+[    0.889103] mc: Linux media interface: v0.10
+[    0.889583] videodev: Linux video capture interface: v2.00
+[    0.891737] pps_core: LinuxPPS API ver. 1 registered
+[    0.891825] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.892021] PTP clock support registered
+[    0.898918] Advanced Linux Sound Architecture Driver Initialized.
+[    0.908798] Bluetooth: Core ver 2.22
+[    0.909226] NET: Registered PF_BLUETOOTH protocol family
+[    0.909304] Bluetooth: HCI device and connection manager initialized
+[    0.909660] Bluetooth: HCI socket layer initialized
+[    0.909784] Bluetooth: L2CAP socket layer initialized
+[    0.910243] Bluetooth: SCO socket layer initialized
+[    0.919585] clocksource: Switched to clocksource mxc_timer1
+[    1.941936] VFS: Disk quotas dquot_6.6.0
+[    1.942484] VFS: Dquot-cache hash table entries: 1024 (order 0, 4096 bytes)
+[    2.111937] NET: Registered PF_INET protocol family
+[    2.113347] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    2.132817] tcp_listen_portaddr_hash hash table entries: 256 (order: 1, 10240 bytes, linear)
+[    2.133053] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    2.133177] TCP established hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    2.133502] TCP bind hash table entries: 4096 (order: 5, 163840 bytes, linear)
+[    2.135102] TCP: Hash tables configured (established 4096 bind 4096)
+[    2.136219] UDP hash table entries: 256 (order: 2, 24576 bytes, linear)
+[    2.136635] UDP-Lite hash table entries: 256 (order: 2, 24576 bytes, linear)
+[    2.138136] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.146754] RPC: Registered named UNIX socket transport module.
+[    2.147056] RPC: Registered udp transport module.
+[    2.147130] RPC: Registered tcp transport module.
+[    2.147191] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.163122] PCI: CLS 0 bytes, default 64
+[    2.175328] hw perfevents: enabled with armv7_cortex_a7 PMU driver, 5 counters available
+[    2.243831] Initialise system trusted keyrings
+[    2.246221] workingset: timestamp_bits=30 max_order=17 bucket_order=0
+[    2.371412] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    2.378639] NFS: Registering the id_resolver key type
+[    2.379128] Key type id_resolver registered
+[    2.379839] Key type id_legacy registered
+[    2.380923] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    2.381653] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    2.382251] jffs2: version 2.2. (NAND) ?? 2001-2006 Red Hat, Inc.
+[    2.387442] fuse: init (API version 7.34)
+[    2.916813] NET: Registered PF_ALG protocol family
+[    2.917378] Key type asymmetric registered
+[    2.917679] Asymmetric key parser 'x509' registered
+[    2.918655] io scheduler mq-deadline registered
+[    2.918774] io scheduler kyber registered
+[    3.053372] imx-sdma 20ec000.sdma: Direct firmware load for imx/sdma/sdma-imx6q.bin failed with error -2
+[    3.053712] imx-sdma 20ec000.sdma: Falling back to sysfs fallback for: imx/sdma/sdma-imx6q.bin
+[    3.111929] mxs-dma 1804000.dma-apbh: initialized
+[    3.131443] 2020000.serial: ttymxc0 at MMIO 0x2020000 (irq = 31, base_baud = 5000000) is a IMX
+[    4.811983] printk: console [ttymxc0] enabled
+[    4.828155] 21e8000.serial: ttymxc1 at MMIO 0x21e8000 (irq = 69, base_baud = 5000000) is a IMX
+[    4.875570] 21ec000.serial: ttymxc2 at MMIO 0x21ec000 (irq = 70, base_baud = 5000000) is a IMX
+[    4.891513] 21f4000.serial: ttymxc4 at MMIO 0x21f4000 (irq = 71, base_baud = 5000000) is a IMX
+[    4.938840] 21fc000.serial: ttymxc5 at MMIO 0x21fc000 (irq = 72, base_baud = 5000000) is a IMX
+[    5.246238] brd: module loaded
+[    5.382571] loop: module loaded
+[    5.386906] at24 0-0052: supply vcc not found, using dummy regulator
+[    5.514374] at24 0-0052: 4096 byte 24c32 EEPROM, writable, 32 bytes/write
+[    5.570355] nand: device found, Manufacturer ID: 0x2c, Chip ID: 0xdc
+[    5.576826] nand: Micron MT29F4G08ABADAH4
+[    5.581100] nand: 512 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 64
+[    5.616112] Bad block table found at page 262080, version 0x01
+[    5.645994] Bad block table found at page 262016, version 0x01
+[    5.675379] 3 fixed-partitions partitions found on MTD device gpmi-nand
+[    5.682278] Creating 3 MTD partitions on "gpmi-nand":
+[    5.687469] 0x000000000000-0x000000400000 : "barebox"
+[    5.755281] 0x000000400000-0x000000500000 : "barebox-environment"
+[    5.801226] 0x000000500000-0x000020000000 : "root"
+[    5.916214] gpmi-nand 1806000.nand-controller: driver registered.
+[    6.019507] tun: Universal TUN/TAP device driver, 1.6
+[    6.040719] CAN device driver interface
+[    6.093944] pps pps0: new PPS source ptp0
+[    6.423296] fec 20b4000.ethernet eth0: registered PHC device 0
+[    6.454195] pps pps1: new PPS source ptp1
+[    6.503841] fec 2188000.ethernet eth1: registered PHC device 1
+[    6.536541] usbcore: registered new device driver r8152-cfgselector
+[    6.564284] usbcore: registered new interface driver r8152
+[    6.570474] usbcore: registered new interface driver lan78xx
+[    6.576664] usbcore: registered new interface driver asix
+[    6.589860] usbcore: registered new interface driver ax88179_178a
+[    6.596378] usbcore: registered new interface driver cdc_ether
+[    6.620155] usbcore: registered new interface driver smsc95xx
+[    6.626445] usbcore: registered new interface driver net1080
+[    6.644632] usbcore: registered new interface driver cdc_subset
+[    6.660913] usbcore: registered new interface driver zaurus
+[    6.666921] usbcore: registered new interface driver MOSCHIP usb-ethernet driver
+[    6.682525] usbcore: registered new interface driver sierra_net
+[    6.689194] usbcore: registered new interface driver cdc_ncm
+[    6.710684] usbcore: registered new interface driver qmi_wwan
+[    6.716854] usbcore: registered new interface driver r8153_ecm
+[    6.722976] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    6.729750] ehci-pci: EHCI PCI platform driver
+[    6.750728] usbcore: registered new interface driver cdc_acm
+[    6.756486] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    6.765124] usbcore: registered new interface driver cdc_wdm
+[    6.771519] usbcore: registered new interface driver usb-storage
+[    6.778390] usbcore: registered new interface driver usbserial_generic
+[    6.786247] usbserial: USB Serial support registered for generic
+[    6.793151] usbcore: registered new interface driver option
+[    6.799039] usbserial: USB Serial support registered for GSM modem (1-port)
+[    6.806619] usbcore: registered new interface driver qcaux
+[    6.812595] usbserial: USB Serial support registered for qcaux
+[    6.818796] usbcore: registered new interface driver qcserial
+[    6.825027] usbserial: USB Serial support registered for Qualcomm USB modem
+[    6.832527] usbcore: registered new interface driver sierra
+[    6.838640] usbserial: USB Serial support registered for Sierra USB modem
+[    6.869993] SPI driver ads7846 has no spi_device_id for ti,tsc2046
+[    6.876277] SPI driver ads7846 has no spi_device_id for ti,ads7843
+[    6.882708] SPI driver ads7846 has no spi_device_id for ti,ads7845
+[    6.888963] SPI driver ads7846 has no spi_device_id for ti,ads7873
+[    6.923943] rtc-m41t80 1-0068: registered as rtc0
+[    6.934616] rtc-m41t80 1-0068: setting system clock to 2024-10-17T22:59:26 UTC (1729205966)
+[    6.963241] snvs_rtc 20cc000.snvs:snvs-rtc-lp: registered as rtc1
+[    6.971062] i2c_dev: i2c /dev entries driver
+[    7.017324] device-mapper: ioctl: 4.45.0-ioctl (2021-03-22) initialised: dm-devel@redhat.com
+[    7.027967] Bluetooth: HCI UART driver ver 2.3
+[    7.032828] Bluetooth: HCI UART protocol H4 registered
+[    7.038605] Bluetooth: HCI UART protocol LL registered
+[    7.052938] sdhci: Secure Digital Host Controller Interface driver
+[    7.059217] sdhci: Copyright(c) Pierre Ossman
+[    7.063861] sdhci-pltfm: SDHCI platform and OF driver helper
+[    7.079022] sdhci-esdhc-imx 2190000.mmc: Got CD GPIO
+[    7.126291] caam 2140000.crypto: Entropy delay = 3200
+[    7.192508] caam 2140000.crypto: Instantiated RNG4 SH0
+[    7.253261] caam 2140000.crypto: Instantiated RNG4 SH1
+[    7.260114] caam 2140000.crypto: device ID = 0x0a16030000000000 (Era 8)
+[    7.266988] caam 2140000.crypto: job rings = 3, qi = 0
+[    7.300702] mmc1: SDHCI controller on 2194000.mmc [2194000.mmc] using ADMA
+[    7.312185] mmc0: SDHCI controller on 2190000.mmc [2190000.mmc] using ADMA
+[    7.373538] mmc0: host does not support reading read-only switch, assuming write-enable
+[    7.393145] mmc0: new high speed SDHC card at address 0001
+[    7.423790] mmcblk0: mmc0:0001 MSSD0 29.2 GiB 
+[    7.496370] caam algorithms registered in /proc/crypto
+[    7.504527]  mmcblk0: p1
+[    7.532234] caam 2140000.crypto: caam pkc algorithms registered in /proc/crypto
+[    7.541215] caam 2140000.crypto: registering rng-caam
+[    7.568065] usbcore: registered new interface driver usbhid
+[    7.574287] usbhid: USB HID core driver
+[    7.685284] NET: Registered PF_INET6 protocol family
+[    7.704389] Segment Routing with IPv6
+[    7.708344] In-situ OAM (IOAM) with IPv6
+[    7.712998] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    7.726747] NET: Registered PF_PACKET protocol family
+[    7.733399] random: crng init done
+[    7.737934] can: controller area network core
+[    7.744039] NET: Registered PF_CAN protocol family
+[    7.748959] can: raw protocol
+[    7.752943] can: broadcast manager protocol
+[    7.757702] can: netlink gateway - max_hops=1
+[    7.765406] Key type dns_resolver registered
+[    7.770816] failed to register cpuidle driver
+[    7.813616] Registering SWP/SWPB emulation handler
+[    7.821430] Loading compiled-in X.509 certificates
+[    8.120727] ci_hdrc ci_hdrc.0: EHCI Host Controller
+[    8.127965] ci_hdrc ci_hdrc.0: new USB bus registered, assigned bus number 1
+[    8.171679] ci_hdrc ci_hdrc.0: USB 2.0 started, EHCI 1.00
+[    8.185899] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 5.15
+[    8.195812] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    8.203557] usb usb1: Product: EHCI Host Controller
+[    8.208610] usb usb1: Manufacturer: Linux 5.15.173-bsp-yocto-ampliphy-i.mx6ul-pd22.1.0 ehci_hcd
+[    8.217773] usb usb1: SerialNumber: ci_hdrc.0
+[    8.237676] hub 1-0:1.0: USB hub found
+[    8.242866] hub 1-0:1.0: 1 port detected
+[    8.270548] ci_hdrc ci_hdrc.1: EHCI Host Controller
+[    8.275678] ci_hdrc ci_hdrc.1: new USB bus registered, assigned bus number 2
+[    8.319675] ci_hdrc ci_hdrc.1: USB 2.0 started, EHCI 1.00
+[    8.331052] usb usb2: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 5.15
+[    8.340217] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    8.347638] usb usb2: Product: EHCI Host Controller
+[    8.353013] usb usb2: Manufacturer: Linux 5.15.173-bsp-yocto-ampliphy-i.mx6ul-pd22.1.0 ehci_hcd
+[    8.362199] usb usb2: SerialNumber: ci_hdrc.1
+[    8.375858] hub 2-0:1.0: USB hub found
+[    8.380434] hub 2-0:1.0: 1 port detected
+[    8.401873] imx_thermal 20c8000.anatop:tempmon: Industrial CPU temperature grade - max:105C critical:100C passive:95C
+[    8.422869] ubi0: default fastmap pool size: 200
+[    8.427825] ubi0: default fastmap WL pool size: 100
+[    8.432985] ubi0: attaching mtd2
+[    8.676262] ubi0: attached by fastmap
+[    8.680530] ubi0: fastmap pool size: 200
+[    8.684527] ubi0: fastmap WL pool size: 100
+[    8.737163] ubi0: attached mtd2 (name "root", size 507 MiB)
+[    8.743124] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    8.750205] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    8.757056] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    8.764186] ubi0: good PEBs: 4052, bad PEBs: 4, corrupted PEBs: 0
+[    8.770452] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+[    8.777730] ubi0: max/mean erase counter: 7/4, WL threshold: 4096, image sequence number: 3163
+[    8.786511] ubi0: available PEBs: 0, total reserved PEBs: 4052, PEBs reserved for bad PEB handling: 76
+[    8.796447] ubi0: background thread "ubi_bgt0d" started, PID 179
+[    8.808885] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    8.830309] cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    8.839079] cfg80211: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    8.851010] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    8.860074] platform regulatory.0: Falling back to sysfs fallback for: regulatory.db
+[    8.868470] clk: Disabling unused clocks
+[    8.875547] ALSA device list:
+[    8.878892]   No soundcards found.
+[    8.902329] UBIFS (ubi0:2): Mounting in unauthenticated mode
+[    8.963593] UBIFS (ubi0:2): UBIFS: mounted UBI device 0, volume 2, name "root", R/O mode
+[    8.972098] UBIFS (ubi0:2): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[    8.982232] UBIFS (ubi0:2): FS size: 484667392 bytes (462 MiB, 3817 LEBs), max 3828 LEBs, journal size 9023488 bytes (8 MiB, 72 LEBs)
+[    8.994432] UBIFS (ubi0:2): reserved for root: 0 bytes (0 KiB)
+[    9.000432] UBIFS (ubi0:2): media format: w4/r0 (latest is w5/r0), UUID 73F9E27F-FD21-451A-922B-AC38A1E0C3E9, small LPT model
+[    9.017836] VFS: Mounted root (ubifs filesystem) readonly on device 0:15.
+[    9.029881] devtmpfs: mounted
+[    9.037186] Freeing unused kernel image (initmem) memory: 1024K
+[    9.044775] Run /sbin/init as init process
+[    9.568446] UBIFS (ubi0:2): background thread "ubifs_bgt0_2" started, PID 186
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Populating /dev using udev: [   10.723062] udevd[216]: starting version 3.2.14
+[   10.906364] udevd[217]: starting eudev-3.2.14
+[   14.283402] mtdblock: MTD device 'barebox' is NAND, please consider using UBI block devices instead.
+[   14.298132] mtdblock: MTD device 'barebox-environment' is NAND, please consider using UBI block devices instead.
+[   14.315587] mtdblock: MTD device 'root' is NAND, please consider using UBI block devices instead.
+[   19.505580] UBI assert failed in ubi_eba_read_leb at 687 (pid 226)
+[   19.512550] CPU: 0 PID: 226 Comm: udevd Not tainted 5.15.173-bsp-yocto-ampliphy-i.mx6ul-pd22.1.0 #1
+[   19.521670] Hardware name: Freescale i.MX6 Ultralite (Device Tree)
+[   19.527899] [<c01112d0>] (unwind_backtrace) from [<c010b82c>] (show_stack+0x10/0x14)
+[   19.535726] [<c010b82c>] (show_stack) from [<c0f2cc14>] (dump_stack_lvl+0x80/0x90)
+[   19.543362] [<c0f2cc14>] (dump_stack_lvl) from [<c0917ea4>] (ubi_eba_read_leb+0x494/0x4c8)
+[   19.551693] [<c0917ea4>] (ubi_eba_read_leb) from [<c0921e58>] (ubi_check_volume+0xa0/0xd4)
+[   19.560025] [<c0921e58>] (ubi_check_volume) from [<c0916a68>] (ubi_open_volume.part.0+0x14c/0x26c)
+[   19.569046] [<c0916a68>] (ubi_open_volume.part.0) from [<c09144f8>] (vol_cdev_open+0x3c/0x54)
+[   19.577626] [<c09144f8>] (vol_cdev_open) from [<c0327b00>] (chrdev_open+0xc0/0x210)
+[   19.585350] [<c0327b00>] (chrdev_open) from [<c031d360>] (do_dentry_open+0x1c8/0x43c)
+[   19.593241] [<c031d360>] (do_dentry_open) from [<c03358ec>] (path_openat+0xbe8/0xedc)
+[   19.601136] [<c03358ec>] (path_openat) from [<c03363e4>] (do_filp_open+0x8c/0x13c)
+[   19.608772] [<c03363e4>] (do_filp_open) from [<c031f27c>] (do_sys_openat2+0xa0/0x178)
+[   19.616665] [<c031f27c>] (do_sys_openat2) from [<c031f71c>] (sys_openat+0x8c/0xd8)
+[   19.624287] [<c031f71c>] (sys_openat) from [<c0100080>] (ret_fast_syscall+0x0/0x1c)
+[   19.631998] Exception stack(0xc4b87fa8 to 0xc4b87ff0)
+[   19.637100] 7fa0:                   000a0000 0082c5c8 ffffff9c 0082c5c8 000a0000 00000000
+[   19.645327] 7fc0: 000a0000 0082c5c8 00000000 00000142 00440934 00446888 00000000 0044ac84
+[   19.653547] 7fe0: 0044ae34 beaa03a8 00422b40 b6b29c60
+[   19.685294] ubi0 warning: ubi_eba_read_leb: CRC error: calculated 0x895eeb3, must be 0xbf393636
+[   19.694652] ubi0 warning: ubi_open_volume.part.0: volume 0 on UBI device 0 is corrupted
+done
+Starting network: [   20.134207] Generic PHY 20b4000.ethernet-1:00: attached PHY driver (mii_bus:phy_addr=20b4000.ethernet-1:00, irq=POLL)
+udhcpc: started, v1.36.1
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: no lease, forking to background
+OK
+ssh-keygen: generating new host keys: RSA ECDSA ED25519 
+Starting sshd: OK
+Starting RuggedBoard Storage Server mounts...
+Starting Storage Web UI on port 8080...
+Starting LED status indicator...
+
+Welcome to RuggedBoard i.MX6UL Storage Server
+ruggedboard-nas login: 

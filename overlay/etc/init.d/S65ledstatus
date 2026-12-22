@@ -1,0 +1,25 @@
+#!/bin/sh
+PIDFILE="/var/run/rb-led-status.pid"
+
+case "$1" in
+    start)
+        echo "Starting LED status indicator..."
+        /usr/local/bin/rb-led-status.sh >/dev/null 2>&1 &
+        echo $! > "$PIDFILE"
+        ;;
+    stop)
+        if [ -f "$PIDFILE" ]; then
+            kill "$(cat "$PIDFILE")" 2>/dev/null || true
+            rm -f "$PIDFILE"
+        fi
+        ;;
+    restart)
+        "$0" stop
+        "$0" start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+exit 0

@@ -1,0 +1,13 @@
+# Large binary build outputs & raw NAND backups (exceed GitHub limits)
+backup/
+images/rootfs.ext4
+images/rootfs.ext2
+images/rootfs.tar
+images/rootfs.ubifs
+images/zImage
+*.img
+*.vhdx
+*.tar.gz
+*.tar.xz
+__pycache__/
+*.pyc
